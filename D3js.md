@@ -1,0 +1,29 @@
+To start with D3.js
+
+D3 lingo: 
+
+SELECTIONS:
+
+D3 allows you to bind arbitrary data to a Document Object Model (DOM), and then apply data-driven transformations to the document. For example, you can use D3 to generate an HTML table from an array of numbers. Or, use the same data to create an interactive SVG bar chart with smooth transitions and interaction.
+
+D3 employs a declarative approach, operating on arbitrary sets of nodes called selections. 
+
+D3 provides numerous methods for mutating nodes: setting attributes or styles; registering event listeners; adding, removing or sorting nodes; and changing HTML or text content. These suffice for the vast majority of needs. Direct access to the underlying DOM is also possible, as each D3 selection is simply an array of nodes.
+
+DYNAMIC Properties:
+
+Styles, attributes, and other properties can be specified as functions of data in D3, not just simple constants. 
+
+D3 provides many built-in reusable functions and function factories, such as graphical primitives for area, line and pie charts.
+
+Computed properties often refer to bound data. Data is specified as an array of values, and each value is passed as the first argument (d) to selection functions. With the default join-by-index, the first element in the data array is passed to the first node in the selection, the second element to the second node, and so on. For example, if you bind an array of numbers to paragraph elements, you can use these numbers to compute dynamic font sizes:
+
+d3.selectAll("p")
+  .data([4, 8, 15, 16, 23, 42])
+    .style("font-size", function(d) { return d + "px"; });
+
+Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
+
+Add the following line:
+    <script src="https://d3js.org/d3.v4.js"></script>
+
