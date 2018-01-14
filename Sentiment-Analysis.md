@@ -51,3 +51,34 @@ When called, polarity returns an object containing:
 * **Negative**: Array containing the words assessed as negative. 
 
 
+## Code Snippet For Testing
+
+```
+const express = require('express')
+
+const app = express()
+app.set('port', process.env.PORT || 4444);
+
+app.listen(app.get('port'), () => {
+   console.log(`The magic happens on port`, app.get('port'));
+});
+
+const statement = 'I love working on this great project. Some things are amazingly difficult to understand but the learning experience is amazing.'
+
+app.get('/sentiment', (req, res) => {                                                                              
+
+ emotional.load(() => {                                                                                                     
+        const emotions = emotional.get(article)                                                                            
+        emotions['positive'] = emotional.positive(article)                                                                         
+        const sentimentData = sentiment(article)                                                                                   
+        const polarityData = polarity(sentimentData.tokens)                                                               
+        const data = {                                                                                                      
+             'Emotions' : emotions,                                                                                 
+             'Sentiment' : sentimentData, 
+             'Polarity' : polarityData
+        }                                                                                                                                                                                       
+      res.send(data)                                                                                                      
+   })                                                                                                             
+});
+
+```
