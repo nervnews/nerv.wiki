@@ -36,6 +36,14 @@ Once the data has been bound to the document, you can omit the data operator; D3
 
 ## Example
 
+Before we start, look at the __circle__ element in svg
+
+```svg
+<svg>
+  <circle cx="50" cy="50" r="40">
+</svg>
+```
+
 ```html
 
 <html>
@@ -72,4 +80,23 @@ Lets make some changes to our code. D3 allows you to apply forces to svg element
 forceSimulation([nodes]) <>
 ```
 _Creates a new simulation with the specified array of nodes and no forces. If nodes is not specified, it defaults to the empty array. The simulator starts automatically; use simulation.on to listen for tick events as the simulation runs. If you wish to run the simulation manually instead, call simulation.stop, and then call simulation.tick as desired._
+
+Lets see how it works.
+First, lets change our dataset slightly and move all our circles to the left up corner:
+```javascript
+data = [
+  {'fruit':'apple', 'freq':'32', 'color' : 'green'},
+  {'fruit':'pear', 'freq':'15', 'color' : 'blue'},
+  {'fruit':'banan', 'freq':'67', 'color' : 'red'},
+  {'fruit':'kiwi', 'freq':'34', 'color' : 'grey'},
+  {'fruit':'peach', 'freq':'22', 'color' : 'yellow'}
+]
+
+
+```
+simulation force will work on __nodes__, lets assign all our circles to one variable
+
+```javascript
+nodes_circles = d3.selectAll("circle");
+```
 
