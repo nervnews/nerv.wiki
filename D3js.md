@@ -37,8 +37,26 @@ Once the data has been bound to the document, you can omit the data operator; D3
 __Example__
 
 ```html
+<head>
+  <script src="https://d3js.org/d3.v4.js"></script>
+</head>
 <html>
   <svg width="100%" height="100%">
   </svg> 
+
+  <script>
+    var data = [32, 13, 25, 29, 36];
+    var svg = d3.select('svg');
+
+    //this is where the data binding happens
+    svg.selectAll("circle")
+       .data(data)
+       .enter().append('circle')
+         .attr('cx', function(d) {return 0;})
+         .attr('cy', function(d) {return 0;})
+         .attr('r', function(d){return radiusScale(d.freq);})
+         .attr('fill', function(d){return d.color;})
+  </script>
 </html>
 ```
+
