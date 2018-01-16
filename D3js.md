@@ -162,7 +162,7 @@ Because we work with radius, we will use scaleSqrt
 var radiusScale = d3.scaleSqrt().domain([15, 67]).range([10, 80]);
 ```
 
-in our example the min freq is 15 and max is 67(called domain). The function above will scale __domain__ between 15 ad 67 into __range__ between 10 and 80. ( (more about why scaleSqrt[https://stackoverflow.com/questions/20091434/d3-js-using-d3-scale-sqrt] ).
+in our example the min freq is 15 and max is 67(called domain). The function above will scale __domain__ between 15 ad 67 into __range__ between 10 and 80. ( (more about why scaleSqrt)[https://stackoverflow.com/questions/20091434/d3-js-using-d3-scale-sqrt] ).
 
 finally, the simulation will look like this
 
@@ -176,6 +176,79 @@ var simulation = d3.forceSimulation()
     return radiusScale(d.freq);
   }))
 ```  
+
+Final version:
+
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <script src="https://d3js.org/d3.v4.js"></script>
+  <style type="text/css" media="screen">
+    svg{
+      display: block;
+      position: absolute;
+      top: 5%; left:5%; width:90%; height:90%;
+    }
+  </style>
+    <title></title>
+</head>
+<body>
+  <h1>Hello World</h1>
+  <svg width="100%" height="100%">
+  </svg>
+</body>
+<script>
+data = [
+  {'fruit':'apple', 'freq':'32', 'color' : 'green'},
+  {'fruit':'pear', 'freq':'15', 'color' : 'blue'},
+  {'fruit':'banan', 'freq':'67', 'color' : 'red'},
+  {'fruit':'kiwi', 'freq':'34', 'color' : 'grey'},
+  {'fruit':'peach', 'freq':'22', 'color' : 'yellow'}
+]
+
+var svg = d3.select('svg');
+
+var width = 640,
+    height = 480;
+
+var radiusScale = d3.scaleSqrt().domain([15, 67]).range([10, 80]);
+
+svg.selectAll("circle")
+  .data(data)
+  .enter().append('circle')
+    .attr('cx', function(d) {return 0;})
+    .attr('cy', function(d) {return 0;})
+    .attr('r', function(d){return radiusScale(d.freq);})
+    .attr('fill', function(d){return d.color;})
+
+nodes_circles = d3.selectAll("circle");
+
+//simulation is a collection of forces
+//that going to affect our circles
+var simulation = d3.forceSimulation()
+  .force("x", d3.forceX(width/2).strength(0.05))
+  .force("y", d3.forceY(height/2).strength(0.05))
+  .force("collide", d3.forceCollide(function(d){
+    return radiusScale(d.freq);
+  }))
+
+simulation.nodes(data)
+  .on("tick", ticked)
+
+function ticked() {
+  nodes_circles
+    .attr("cx", function(d){return d.x;})
+    .attr("cy", function(d){return d.y;})
+}
+
+</script>
+</html>
+
+```
+
 
  
 
