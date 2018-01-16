@@ -34,7 +34,8 @@ d3.selectAll("p")
 Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
 
 
-## Example [the example is heavily based on this YouTube video](https://www.youtube.com/watch?v=lPr60pexvEM)
+## Example 
+[the example is heavily based on this YouTube video](https://www.youtube.com/watch?v=lPr60pexvEM)
 
 Before we start, look at the __circle__ element in svg
 
@@ -93,6 +94,14 @@ data = [
   {'fruit':'peach', 'freq':'22', 'color' : 'yellow'}
 ]
 
+//and move all our to the top left corner
+svg.selectAll("circle")
+  .data(data)
+  .enter().append('circle')
+    .attr('cx', function(d) {return 0;})
+    .attr('cy', function(d) {return 0;})
+    .attr('r', function(d){return radiusScale(d.freq);})
+    .attr('fill', function(d){return d.color;})
 
 ```
 simulation force will work on __nodes__, lets assign all our circles to one variable
@@ -100,4 +109,16 @@ simulation force will work on __nodes__, lets assign all our circles to one vari
 ```javascript
 nodes_circles = d3.selectAll("circle");
 ```
+
+then we need to add the tick function 
+([more on why we need to add tick function](https://stackoverflow.com/questions/28745398/why-do-we-need-force-ontick-in-d3)
+
+```javascript
+function ticked() {
+  nodes_circles
+    .attr("cx", function(d){return d.x;})
+    .attr("cy", function(d){return d.y;})
+}
+``` 
+
 
