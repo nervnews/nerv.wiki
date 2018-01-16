@@ -115,7 +115,7 @@ then we need to add the tick function
 ([more on why we need to add tick function](https://stackoverflow.com/questions/28745398/why-do-we-need-force-ontick-in-d3))
 
 ```javascript
-simulation.nodes(data)
+simulation.nodes(data)   //why do we have to pass data here?????
   .on("tick", ticked)
 
 function ticked() {
