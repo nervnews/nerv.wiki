@@ -107,7 +107,7 @@ svg.selectAll("circle")
 simulation force will work on __nodes__, lets assign all our circles to one variable
 
 ```javascript
-nodes_circles = d3.selectAll("circle");
+var nodes_circles = d3.selectAll("circle");
 ```
 simulation is like a clock. it ticks and ticks and every time a second or(millisecond) goes by, it updates the position of all of our circles. But we need to write the code that fires on every tick of the simulation. 
 
