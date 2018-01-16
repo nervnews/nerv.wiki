@@ -34,7 +34,7 @@ d3.selectAll("p")
 Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
 
 
-__Example__
+## Example
 
 ```html
 
@@ -62,4 +62,14 @@ __Example__
 </body>
 </html>
 ```
+
+At this stage D3 selects the SVG element and appends circles. However, 
+they are all stuck at the same coordinates (300, 200). 
+
+Lets make some changes to our code. D3 allows you to apply forces to svg elements. To do so we will use d3.forceSimulation() function. Two forces with would like to look at. __gravitation__ for to move our bubbles to the centre of the screen and __collide__ force to prevent them from overlapping with each other. 
+
+```javascript
+forceSimulation([nodes]) <>
+```
+_Creates a new simulation with the specified array of nodes and no forces. If nodes is not specified, it defaults to the empty array. The simulator starts automatically; use simulation.on to listen for tick events as the simulation runs. If you wish to run the simulation manually instead, call simulation.stop, and then call simulation.tick as desired._
 
