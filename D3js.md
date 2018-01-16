@@ -37,10 +37,12 @@ Once the data has been bound to the document, you can omit the data operator; D3
 __Example__
 
 ```html
+
+<html>
 <head>
   <script src="https://d3js.org/d3.v4.js"></script>
 </head>
-<html>
+<body>
   <svg width="100%" height="100%">
   </svg> 
 
@@ -57,6 +59,7 @@ __Example__
          .attr('r', function(d){return 10;}) // radius
          .attr('fill', function(d){return red;}) // color
   </script>
+</body>
 </html>
 ```
 
