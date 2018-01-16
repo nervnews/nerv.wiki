@@ -1,4 +1,6 @@
-To start with D3.js
+# D3js
+
+*D3* is a JavaScript library for producing dynamic, interactive data visualizations in web browsers. It makes use of the widely implemented SVG, HTML5, and CSS standards.
 
 D3 lingo: 
 
