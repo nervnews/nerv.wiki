@@ -64,8 +64,8 @@ There are other attributes
     svg.selectAll("circle")
        .data(data)
        .enter().append('circle')  // this where circle is created and appended to svg
-         .attr('cx', function(d) {return 300;}) // x - coordinate
-         .attr('cy', function(d) {return 200;}) // y - coordinate 
+         .attr('cx', function(d) {return 0;}) // x - coordinate
+         .attr('cy', function(d) {return 0;}) // y - coordinate 
          .attr('r', function(d){return 10;}) // radius
          .attr('fill', function(d){return red;}) // color
   </script>
@@ -74,7 +74,7 @@ There are other attributes
 ```
 
 At this stage D3 selects the SVG element and appends circles. However, 
-they are all stuck at the same coordinates (300, 200). 
+they are all stuck at the same coordinates (0, 0). 
 
 Lets make some changes to our code. D3 allows you to apply forces to svg elements. To do so we will use d3.forceSimulation() function. Two forces with would like to look at. __gravitation__ for to move our bubbles to the centre of the screen and __collide__ force to prevent them from overlapping with each other. 
 
@@ -109,11 +109,15 @@ simulation force will work on __nodes__, lets assign all our circles to one vari
 ```javascript
 nodes_circles = d3.selectAll("circle");
 ```
+simulation is like a clock. it ticks and ticks and every time a second or(millisecond) goes by, it updates the position of all of our circles. But we need to write the code that fires on every tick of the simulation. 
 
 then we need to add the tick function 
 ([more on why we need to add tick function](https://stackoverflow.com/questions/28745398/why-do-we-need-force-ontick-in-d3))
 
 ```javascript
+simulation.nodes(data)
+  .on("tick", ticked)
+
 function ticked() {
   nodes_circles
     .attr("cx", function(d){return d.x;})
