@@ -34,4 +34,11 @@ d3.selectAll("p")
 Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
 
 
+__Example__
 
+```html
+<html>
+  <svg width="100%" height="100%">
+  </svg> 
+</html>
+```
