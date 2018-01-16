@@ -34,7 +34,7 @@ d3.selectAll("p")
 Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
 
 
-## Example
+## Example [the example is heavily based on this YouTube video](https://www.youtube.com/watch?v=lPr60pexvEM)
 
 Before we start, look at the __circle__ element in svg
 
@@ -43,6 +43,7 @@ Before we start, look at the __circle__ element in svg
   <circle cx="50" cy="50" r="40">
 </svg>
 ```
+There are other attributes 
 
 ```html
 
