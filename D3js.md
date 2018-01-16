@@ -132,7 +132,7 @@ var simulation = d3.forceSimulation()
 ```
 What we do here is called positioning:
 __Positioning__
-The x- and y-positioning forces push nodes towards a desired position along the given dimension with a configurable strength. The strength of the force is proportional to the one-dimensional distance between the node’s position and the target position. While these forces can be used to position individual nodes, they are intended primarily for global forces that apply to all (or most) nodes.
+The x- and y-positioning forces push nodes towards a desired position along the given dimension with a configurable strength. The strength of the force is proportional to the one-dimensional distance between the node’s position and the target position. __While these forces can be used to position individual nodes, they are intended primarily for global forces that apply to all (or most) nodes.__
 
 ```
 d3.forceX([ ]) //Creates a new positioning force along the x-axis towards the given position x. If x is not 
@@ -141,6 +141,45 @@ d3.forceY([ ])
 x.strength([strength]) // in plain English is force we apply to our element. keep it between [0,1]
 y.strength([strength])
 ```
+
+At this stage the bubbles are still in the middle. We need to apply collide force, which supposed to prevent bubbles from overlapping
+
+```javascript
+//d3.forceCollide([radius]) Creates a new circle collision force with the specified radius. If radius is not  //specified, it defaults to the constant one for all nodes.
+
+//update the simulation
+var simulation = d3.forceSimulation()
+  .force("x", d3.forceX(width/2).strength(0.05)) 
+  .force("y", d3.forceY(height/2).strength(0.05))
+  .force("collide", d3.forceCollide(20))
+```
+
+The problem is how to select the right radius for collision force based on our bubbles.
+D3 has a Scaling functionality for that purpose. There are various types of scaling available.
+Because we work with radius, we will use scaleSqrt
+
+```javascript
+var radiusScale = d3.scaleSqrt().domain([15, 67]).range([10, 80]);
+```
+
+in our example the min freq is 15 and max is 67(called domain). The function above will scale __domain__ between 15 ad 67 into __range__ between 10 and 80. ( (more about why scaleSqrt[https://stackoverflow.com/questions/20091434/d3-js-using-d3-scale-sqrt] ).
+
+finally, the simulation will look like this
+
+```javascript
+var radiusScale = d3.scaleSqrt().domain([15, 67]).range([10, 80]);
+
+var simulation = d3.forceSimulation()
+  .force("x", d3.forceX(width/2).strength(0.05))
+  .force("y", d3.forceY(height/2).strength(0.05))
+  .force("collide", d3.forceCollide(function(d){
+    return radiusScale(d.freq);
+  }))
+```  
+
+ 
+
+
 
 
 
