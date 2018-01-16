@@ -2,9 +2,14 @@
 
 *D3* is a JavaScript library for producing dynamic, interactive data visualizations in web browsers. It makes use of the widely implemented SVG, HTML5, and CSS standards.
 
+To start working with D3js just add the following line: 
+```javascript
+<script src="https://d3js.org/d3.v4.js"></script>
+```
+
 D3 lingo: 
 
-SELECTIONS:
+__SELECTIONS:__
 
 D3 allows you to bind arbitrary data to a Document Object Model (DOM), and then apply data-driven transformations to the document. For example, you can use D3 to generate an HTML table from an array of numbers. Or, use the same data to create an interactive SVG bar chart with smooth transitions and interaction.
 
@@ -12,7 +17,7 @@ D3 employs a declarative approach, operating on arbitrary sets of nodes called s
 
 D3 provides numerous methods for mutating nodes: setting attributes or styles; registering event listeners; adding, removing or sorting nodes; and changing HTML or text content. These suffice for the vast majority of needs. Direct access to the underlying DOM is also possible, as each D3 selection is simply an array of nodes.
 
-DYNAMIC Properties:
+__DYNAMIC Properties:__
 
 Styles, attributes, and other properties can be specified as functions of data in D3, not just simple constants. 
 
@@ -26,6 +31,5 @@ d3.selectAll("p")
 
 Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
 
-Add the following line:
-    <script src="https://d3js.org/d3.v4.js"></script>
+
 
