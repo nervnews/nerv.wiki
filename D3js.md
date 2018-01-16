@@ -25,9 +25,11 @@ D3 provides many built-in reusable functions and function factories, such as gra
 
 Computed properties often refer to bound data. Data is specified as an array of values, and each value is passed as the first argument (d) to selection functions. With the default join-by-index, the first element in the data array is passed to the first node in the selection, the second element to the second node, and so on. For example, if you bind an array of numbers to paragraph elements, you can use these numbers to compute dynamic font sizes:
 
+``` javascript
 d3.selectAll("p")
   .data([4, 8, 15, 16, 23, 42])
     .style("font-size", function(d) { return d + "px"; });
+```
 
 Once the data has been bound to the document, you can omit the data operator; D3 will retrieve the previously-bound data. This allows you to recompute properties without rebinding.
 
