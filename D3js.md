@@ -111,7 +111,7 @@ nodes_circles = d3.selectAll("circle");
 ```
 
 then we need to add the tick function 
-([more on why we need to add tick function](https://stackoverflow.com/questions/28745398/why-do-we-need-force-ontick-in-d3)
+([more on why we need to add tick function](https://stackoverflow.com/questions/28745398/why-do-we-need-force-ontick-in-d3))
 
 ```javascript
 function ticked() {
@@ -120,5 +120,29 @@ function ticked() {
     .attr("cy", function(d){return d.y;})
 }
 ``` 
+We are almost ready to start moving our bubbles to the centre of our screen 
+
+```javascript
+var width = 640,
+    height = 480;
+
+var simulation = d3.forceSimulation()
+  .force("x", d3.forceX(width/2).strength(0.05)) 
+  .force("y", d3.forceY(height/2).strength(0.05))
+```
+What we do here is called positioning:
+__Positioning__
+The x- and y-positioning forces push nodes towards a desired position along the given dimension with a configurable strength. The strength of the force is proportional to the one-dimensional distance between the node’s position and the target position. While these forces can be used to position individual nodes, they are intended primarily for global forces that apply to all (or most) nodes.
+
+```
+d3.forceX([ ]) //Creates a new positioning force along the x-axis towards the given position x. If x is not 
+               // specified, it defaults to 0.
+d3.forceY([ ])
+x.strength([strength]) // in plain English is force we apply to our element. keep it between [0,1]
+y.strength([strength])
+```
+
+
+
 
 
