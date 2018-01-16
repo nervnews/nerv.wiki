@@ -51,11 +51,11 @@ __Example__
     //this is where the data binding happens
     svg.selectAll("circle")
        .data(data)
-       .enter().append('circle')
-         .attr('cx', function(d) {return 0;})
-         .attr('cy', function(d) {return 0;})
-         .attr('r', function(d){return radiusScale(d.freq);})
-         .attr('fill', function(d){return d.color;})
+       .enter().append('circle')  // this where circle is created and appended to svg
+         .attr('cx', function(d) {return 300;}) // x - coordinate
+         .attr('cy', function(d) {return 200;}) // y - coordinate 
+         .attr('r', function(d){return 10;}) // radius
+         .attr('fill', function(d){return red;}) // color
   </script>
 </html>
 ```
